@@ -1,7 +1,12 @@
 import numpy as np
 import cv2 as cv
 
+
 cap = cv.VideoCapture('cars.mp4')
+fourcc = cv.VideoWriter_fourcc(*'mp4v')  # Codec for MP4 format
+
+out = cv.VideoWriter('output.mp4', fourcc, 30.0, (int(cap.get(3)), int(cap.get(4))))  # Same resolution as input video
+
 
 # Create a background subtractor object with KNN method
 
@@ -74,6 +79,9 @@ while True:
 
     cv.imshow('Frame', frame)
     cv.imshow('Background Subtraction Frame', fgmask)
+    #export video as mp
+    out.write(frame)
+
     k = cv.waitKey(30) & 0xFF
     if k == 27:
         break
